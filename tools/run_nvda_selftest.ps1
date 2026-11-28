@@ -34,6 +34,7 @@ if (-not $NvdaExe -or -not (Test-Path -LiteralPath $NvdaExe)) {
 
 if (-not $AddonPath) {
     $candidate = Get-ChildItem -LiteralPath (Join-Path $root 'dist') -Filter 'rapidOcr-*.nvda-addon' -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -notmatch '-service\.nvda-addon$' } |
         Sort-Object LastWriteTime -Descending | Select-Object -First 1
     if (-not $candidate) {
         Write-Error "No add-on package found in dist. Run python tools/build_addon.py first."
