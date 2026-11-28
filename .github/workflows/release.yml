@@ -46,7 +46,7 @@ jobs:
           Copy-Item CHANGELOG.md release-notes.md
           Add-Content -Encoding utf8 release-notes.md "`n[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)"
       - name: Create draft release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           draft: true
           body_path: release-notes.md
