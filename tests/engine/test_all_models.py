@@ -1,7 +1,7 @@
 """Engine matrix tests: every downloaded model must load and run.
 
-Requires ``dev/models`` (fetch with ``python tools/fetch_models.py``) and the
-generated fixtures (``python tools/make_fixtures.py``).
+Requires ``dev/models`` (fetch with ``python scripts/fetch_models.py``) and the
+generated fixtures (``python scripts/make_fixtures.py``).
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from pathlib import Path
 import pytest
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-ADDON = PROJECT_ROOT / "addon"
+ADDON = PROJECT_ROOT / "src"
 PKG = ADDON / "globalPlugins" / "rapidOcr"
 LIB = PKG / "lib"
 MODELS = PROJECT_ROOT / "dev" / "models"
@@ -26,14 +26,14 @@ for path in (str(ADDON), str(LIB)):
         sys.path.append(path)
 
 pytestmark = pytest.mark.skipif(
-    not (MODELS / "det").is_dir(), reason="dev/models not downloaded (run tools/fetch_models.py)"
+    not (MODELS / "det").is_dir(), reason="dev/models not downloaded (run scripts/fetch_models.py)"
 )
 
 
 def _fixture(name: str = "mixed.png") -> str:
     path = FIXTURES / name
     if not path.exists():
-        pytest.skip("fixtures missing (run tools/make_fixtures.py)")
+        pytest.skip("fixtures missing (run scripts/make_fixtures.py)")
     return str(path)
 
 
@@ -57,8 +57,9 @@ def library():
 
 
 def _run(selection: dict, image: str | None = None):
-    from globalPlugins.rapidOcr import config_spec, engine
     from rapidocr import RapidOCR
+
+    from globalPlugins.rapidOcr import config_spec, engine
 
     params = engine.build_engine_params(selection, config_spec.DEFAULT_ADVANCED, MODELS)
     started = time.time()

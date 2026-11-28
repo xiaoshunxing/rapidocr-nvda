@@ -1,0 +1,501 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: rapidOcr 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/xiaoshunxing/rapidocr-nvda/issues\n"
+"POT-Creation-Date: 2026-11-28 00:00+0800\n"
+"PO-Revision-Date: 2026-11-28 00:00+0800\n"
+"Last-Translator: rapidocr-nvda contributors\n"
+"Language-Team: Chinese (Simplified)\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Advanced parameters for RapidOCR"
+msgstr "RapidOCR 高级参数"
+
+msgid "Advanced parameters have been saved."
+msgstr "高级参数已保存"
+
+msgid "Advanced parameters…"
+msgstr "高级参数…"
+
+msgid ""
+"After the switch is made, re-identification is required for the changes to "
+"take effect; the device serial numbers can be found under Advanced "
+"Parameters."
+msgstr "切换后需重新识别生效；设备序号见高级参数。"
+
+msgid ""
+"All default official settings have been restored. (Save after confirmation.)"
+msgstr "已恢复全部官方默认值（确定后保存）"
+
+msgid "Allow other plugins to call it."
+msgstr "允许其它插件调用"
+
+msgid "Allow the bundled test model"
+msgstr "允许使用内置测试模型"
+
+msgid "Are you sure you want to delete the model {name}?"
+msgstr "确定要删除模型 {name} 吗？"
+
+msgid "Automatic (built-in priority)"
+msgstr "自动（内置优先）"
+
+msgid "Automatic (test model first)"
+msgstr "自动（优先测试模型）"
+
+msgid "Batch size based on direction classification"
+msgstr "方向分类批大小"
+
+msgid "Binaryization threshold"
+msgstr "二值化阈值"
+
+msgid "Browse…"
+msgstr "浏览…"
+
+msgid "Cannot be deleted."
+msgstr "无法删除"
+
+msgid "Cls.cls_batch_num; The default value set by the official team is 6."
+msgstr "Cls.cls_batch_num；官方默认 6。"
+
+msgid "Cls.cls_thresh; The default value set by the official team is 0.9."
+msgstr "Cls.cls_thresh；官方默认 0.9。"
+
+msgid "Confirm deletion"
+msgstr "确认删除"
+
+msgid "Delete"
+msgstr "删除"
+
+msgid "Deleted"
+msgstr "已删除"
+
+msgid "Deletion failed."
+msgstr "删除失败"
+
+msgid "Det.box_thresh; The default value set by the official team is 0.5."
+msgstr "Det.box_thresh；官方默认 0.5。"
+
+msgid ""
+"Det.limit_side_len; the default value set by the official specifications is "
+"736."
+msgstr "Det.limit_side_len；官方默认 736。"
+
+msgid ""
+"Det.limit_type; The default value set by the official specifications is "
+"\"min\"."
+msgstr "Det.limit_type；官方默认 min。"
+
+msgid ""
+"Det.max_candidates; The default value set by the official team is 1000."
+msgstr "Det.max_candidates；官方默认 1000。"
+
+msgid "Det.thresh; the default value set by the official team is 0.3."
+msgstr "Det.thresh；官方默认 0.3。"
+
+msgid "Det.unclip_ratio; the default value set by the official team is 1.6."
+msgstr "Det.unclip_ratio；官方默认 1.6。"
+
+msgid ""
+"Det.use_dilation; This option is enabled by default according to the "
+"official specifications."
+msgstr "Det.use_dilation；官方默认打开。"
+
+msgid "Detect the side length"
+msgstr "检测边长"
+
+msgid "Detection model"
+msgstr "检测模型"
+
+msgid "Diagnostic information…"
+msgstr "诊断信息…"
+
+msgid "DirectML Device Serial Number"
+msgstr "DirectML 设备序号"
+
+msgid ""
+"DirectML adapter ID (DXGI): 0 = Default/main display GPU; For systems with "
+"multiple GPUs, this can be confirmed in Task Manager. This setting takes "
+"effect only when the “Use DirectML” option is selected."
+msgstr "DirectML 适配器序号（DXGI），0=默认/主显示 GPU；双显卡可在任务管理器确认。仅“使用 DirectML”勾选时生效。"
+
+msgid "DirectML unavailable: {reason}"
+msgstr "DirectML 不可用：{reason}"
+
+msgid "Direction classification and recognition"
+msgstr "方向分类与识别"
+
+msgid ""
+"Direction classification is disabled by default; when automatic mode is "
+"enabled, the first available model is used."
+msgstr "方向分类默认关闭；自动时使用第一个可用模型。"
+
+msgid "Direction classification threshold"
+msgstr "方向分类阈值"
+
+msgid "Directional classification model"
+msgstr "方向分类模型"
+
+msgid "Enable image preprocessing"
+msgstr "启用图像预处理"
+
+msgid "Enable the RapidOCR service."
+msgstr "启用 RapidOCR 服务"
+
+msgid "Enable vertical edge filling"
+msgstr "启用垂直补边"
+
+msgid "Engine and threads"
+msgstr "引擎与线程"
+
+msgid ""
+"EngineConfig.onnxruntime.inter_op_num_threads; The default value set by the "
+"official documentation is -1 (automatic selection)."
+msgstr "EngineConfig.onnxruntime.inter_op_num_threads；官方默认 -1（自动）。"
+
+msgid ""
+"EngineConfig.onnxruntime.intra_op_num_threads; The default value set by the "
+"official documentation is -1 (automatic selection)."
+msgstr "EngineConfig.onnxruntime.intra_op_num_threads；官方默认 -1（自动）。"
+
+msgid "Faster initial recognition, but it consumes more memory."
+msgstr "更快的首次识别，占用更多内存。"
+
+msgid "Follow the official guidelines."
+msgstr "跟随官方"
+
+msgid ""
+"Global.max_side_len: The default value set by the official team is 2000. If "
+"this value is exceeded, the size will be reduced proportionally."
+msgstr "Global.max_side_len；官方默认 2000，超过则等比缩小。"
+
+msgid ""
+"Global.min_height; The default value set by the official specifications is "
+"30. This value is used when padding the edges of screenshots containing "
+"single-line text."
+msgstr "Global.min_height；官方默认 30，单行文字截图补边时使用。"
+
+msgid ""
+"Global.min_side_len: The default value set by the official team is 30. If "
+"this value is set to a smaller number, the image will be scaled "
+"proportionally in size."
+msgstr "Global.min_side_len；官方默认 30，小于则等比放大。"
+
+msgid ""
+"Global.return_word_box; It is required for NVDA to locate the result window "
+"by clicking on it."
+msgstr "Global.return_word_box；NVDA 结果窗口点击定位需要它。"
+
+msgid ""
+"Global.text_score; The default value set by the official team is 0.5. Lines "
+"identified as having a score lower than this value will be discarded."
+msgstr "Global.text_score；官方默认 0.5，低于该值的识别行会被丢弃。"
+
+msgid ""
+"Global.use_preprocess_img; If this option is disabled, the width parameter "
+"will not take effect."
+msgstr "Global.use_preprocess_img；关闭后边长参数不生效。"
+
+msgid ""
+"Global.use_vertical_padding; When this option is disabled, the padding "
+"parameter will no longer take effect."
+msgstr "Global.use_vertical_padding；关闭后补边参数不生效。"
+
+msgid ""
+"Global.width_height_ratio: The default value set by the official team is 8. "
+"If the aspect ratio exceeds this value, borders will be added at the top and"
+" bottom to adjust the display."
+msgstr "Global.width_height_ratio；官方默认 8，宽高比超过则上下补边。"
+
+msgid "Identify the batch size"
+msgstr "识别批大小"
+
+msgid "If no model is selected, the bundled test model is used."
+msgstr "未选择模型时使用内置测试模型。"
+
+msgid "Image and Global Context"
+msgstr "图像与全局"
+
+msgid ""
+"Import a local model (for recognition models, both the dictionary file and "
+"the .txt file must be selected)."
+msgstr "导入本地模型（识别模型需同时选择字典 .txt）"
+
+msgid "Import failed."
+msgstr "导入失败"
+
+msgid "Import model…"
+msgstr "导入模型…"
+
+msgid "Import results"
+msgstr "导入结果"
+
+msgid "Incorrect input."
+msgstr "输入有误"
+
+msgid ""
+"Language (optional; leaving it blank will use the default value "
+"automatically)"
+msgstr "语言（可选，留空自动）"
+
+msgid "Maximum number of candidate boxes"
+msgstr "最大候选框数"
+
+msgid "Maximum side length of the image (in pixels)"
+msgstr "图像最大边长（像素）"
+
+msgid "Minimum height for edge filling (in pixels)"
+msgstr "补边最小高度（像素）"
+
+msgid "Minimum side length of the image (in pixels)"
+msgstr "图像最小边长（像素）"
+
+msgid "Model List:"
+msgstr "模型列表："
+
+msgid "Model Management…"
+msgstr "模型管理…"
+
+msgid "Model directory:"
+msgstr "模型目录："
+
+msgid "Model directory: {root}"
+msgstr "模型目录：{root}"
+
+msgid "Model files (*.onnx; *.txt) | *.onnx; *.txt | All files (*.*) | *.*"
+msgstr "模型文件 (*.onnx; *.txt)|*.onnx;*.txt|所有文件 (*.*)|*.*"
+
+msgid "Model library: {count} models · {size:.1f} MB"
+msgstr "模型库：{count} 个模型 · {size:.1f} MB"
+
+msgid "Model selection"
+msgstr "模型选择"
+
+msgid "Name"
+msgstr "名称"
+
+msgid ""
+"No available models are available. Please open \"Model Management...\" to "
+"import models."
+msgstr "没有可用模型，请打开“模型管理…”导入。"
+
+msgid "Not verified"
+msgstr "未校验"
+
+msgid "Not verified (no hash value available for comparison)."
+msgstr "未校验（没有可对照的哈希）"
+
+msgid "Number of parallel threads for the operator"
+msgstr "算子并行线程数"
+
+msgid "Number of reasoning threads"
+msgstr "推理线程数"
+
+msgid ""
+"Once it is disabled, the model and inference engine will not be loaded."
+msgstr "关闭后不加载模型与推理引擎。"
+
+msgid "Only use verified models."
+msgstr "仅使用已校验模型"
+
+msgid "Open model directory"
+msgstr "打开模型目录"
+
+msgid ""
+"Other plugins utilize the service API to access these recognition "
+"capabilities."
+msgstr "其它插件通过服务 API 调用识别能力。"
+
+msgid ""
+"Please enter a number. (-1 indicates following the official default "
+"settings.)"
+msgstr "请输入数字（-1 表示跟随官方默认）"
+
+msgid "Please select a model first."
+msgstr "请先选择一个模型"
+
+msgid "Pre-load the model at startup."
+msgstr "启动时预加载模型"
+
+msgid "Problem"
+msgstr "问题"
+
+msgid "RapidOCR"
+msgstr "RapidOCR"
+
+msgid "RapidOCR Model Management"
+msgstr "RapidOCR 模型管理"
+
+msgid "RapidOCR diagnostic information"
+msgstr "RapidOCR 诊断信息"
+
+msgid "Re-scanning has been completed."
+msgstr "已重新扫描"
+
+msgid "Re-verify"
+msgstr "重新校验"
+
+msgid "Rec.rec_batch_num; the default value set by the official team is 6."
+msgstr "Rec.rec_batch_num；官方默认 6。"
+
+msgid "Recognition model"
+msgstr "识别模型"
+
+msgid "Rescan"
+msgstr "重新扫描"
+
+msgid "Restore all settings to the official default values."
+msgstr "全部恢复官方默认"
+
+msgid "Restore default settings"
+msgstr "恢复默认"
+
+msgid "Return the coordinate values for each character."
+msgstr "返回逐字坐标"
+
+msgid "Runtime {version}: DirectML available (device {device})."
+msgstr "运行时 {version}：DirectML 可用（设备 {device}）。"
+
+msgid ""
+"Saving the advanced parameters failed. For details, refer to the NVDA logs."
+msgstr "保存高级参数失败，详见 NVDA 日志。"
+
+msgid "Scoring mechanism"
+msgstr "评分模式"
+
+msgid "Select the directory for the model library."
+msgstr "选择模型库目录"
+
+msgid "Services and Integration"
+msgstr "服务与集成"
+
+msgid "Side length limitation method"
+msgstr "边长限制方式"
+
+msgid "Size"
+msgstr "体积"
+
+msgid "Source"
+msgstr "来源"
+
+msgid "Status"
+msgstr "状态"
+
+msgid "Test model"
+msgstr "内置测试"
+
+msgid "Text box border expansion ratio"
+msgstr "文本框扩边比例"
+
+msgid "Text box threshold"
+msgstr "文本框阈值"
+
+msgid "Text confidence threshold"
+msgstr "文本置信度阈值"
+
+msgid "Text detection"
+msgstr "文本检测"
+
+msgid ""
+"The RapidOCR plugin is currently unavailable (either due to security "
+"restrictions or initialization failures), so the settings cannot be modified"
+" at this time."
+msgstr "RapidOCR 插件当前不可用（安全桌面或初始化失败），设置暂时不可修改。"
+
+msgid "The bundled test models cannot be deleted."
+msgstr "内置测试模型不可删除。"
+
+msgid "The default settings have been restored (effective after saving)."
+msgstr "已恢复默认设置（保存后生效）"
+
+msgid ""
+"The value -1 or \"Follow the official settings\" indicates that no "
+"parameters should be written; in this case, the default settings of RapidOCR"
+" will be used, and this setting can also be overridden when called by other "
+"plugins.Entering a specific value will lock that setting (overwrites made by"
+" the caller will be ignored)."
+msgstr ""
+"数值 -1 或「跟随官方」表示不写入参数：使用 RapidOCR 官方默认，其它插件调用时也可覆盖；填写具体值则锁定该项（调用方覆盖会被忽略）。"
+
+msgid "Threshold for the aspect ratio of border fill"
+msgstr "补边宽高比阈值"
+
+msgid "Turn off direction classification"
+msgstr "关闭方向分类"
+
+msgid "Type"
+msgstr "类型"
+
+msgid "Unavailable"
+msgstr "不可用"
+
+msgid "Unknown cause"
+msgstr "未知原因"
+
+msgid ""
+"Use DirectML (GPU) for acceleration; if not selected, the CPU will be used "
+"instead."
+msgstr "使用 DirectML（GPU）加速（未勾选时使用 CPU）"
+
+msgid "Use the bundled test model when the library has no usable model."
+msgstr "模型库没有可用模型时使用内置测试模型。"
+
+msgid "Value out of range: {minimum} ~ {maximum}"
+msgstr "数值超出范围：{minimum} ~ {maximum}"
+
+msgid "Verification"
+msgstr "校验"
+
+msgid "Verification failed."
+msgstr "校验失败"
+
+msgid "Verification passed."
+msgstr "校验通过"
+
+msgid "Verified"
+msgstr "已校验"
+
+msgid "Verify the SHA256 hash of the model."
+msgstr "校验模型 SHA256"
+
+msgid ""
+"Verify the integrity of the model during import/scanning; it is recommended "
+"to enable this option."
+msgstr "导入/扫描时校验模型完整性，推荐开启。"
+
+msgid "available"
+msgstr "可用"
+
+msgid "close"
+msgstr "关"
+
+msgid "det.score_mode; The default value set by the official team is “fast”."
+msgstr "Det.score_mode；官方默认 fast。"
+
+msgid "error"
+msgstr "错误"
+
+msgid "expansion treatment"
+msgstr "膨胀处理"
+
+msgid "local"
+msgstr "本地"
+
+msgid "model library"
+msgstr "模型库"
+
+msgid "open"
+msgstr "开"
+
+msgid "operation"
+msgstr "操作"
+
+msgid "performance"
+msgstr "性能"
+
+msgid "{count} models · {size} ({usable} usable)"
+msgstr "共 {count} 个模型 · {size}（{usable} 个可用）"

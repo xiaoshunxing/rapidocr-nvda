@@ -1,44 +1,34 @@
-# Security policy
+# 安全策略
 
-## Supported versions
+## 支持版本
 
-Security fixes are provided for the latest `1.x` release.
+安全修复只针对最新的 `1.x` 版本。
 
-## Reporting a vulnerability
+## 报告漏洞
 
-Please use **GitHub private vulnerability reporting** on this repository
-(Security → Report a vulnerability). Do not open a public issue for a
-vulnerability.
+请使用 GitHub 的 **Private vulnerability reporting**（Security → Report a vulnerability），
+不要开公开 issue。
 
-Include:
+请包含：
 
-- Affected version and NVDA version.
-- A description of the issue and impact.
-- Reproduction steps or a minimal model/image if relevant.
-- Whether the issue requires a malicious model file, a malicious add-on, or
-  local access.
+- 受影响版本与 NVDA 版本；
+- 问题描述与影响；
+- 复现步骤或最小模型/图片（如相关）；
+- 是否需要恶意模型、恶意插件或本地访问权限。
 
-## Threat model
+## 威胁模型
 
-- **Model files are untrusted input.** ONNX parsing and inference run in native
-  ONNX Runtime/OpenCV code. A malicious model can potentially crash or exploit
-  the process. Only import models you trust; SHA-256 verification is an
-  integrity check, not a safety guarantee.
-- **Native crashes affect NVDA.** The V1 design runs inference in-process. A
-  native crash in ONNX Runtime or OpenCV can terminate NVDA. This is a known,
-  documented limitation.
-- **No runtime network access.** The add-on does not send images, text, model
-  paths, or usage data over the network. It has no telemetry.
-- **Third-party add-on interaction.** The service is process-local and is
-  exposed through a stable API. Other add-ons run with the same privileges as
-  NVDA; the service does not sandbox callers.
-- **Vendored runtime.** `globalPlugins/rapidOcr/lib` is generated from pinned
-  wheels. Vulnerability reports about those components should also be sent to
-  their upstream projects.
+- **模型文件是不可信输入。** ONNX 解析与推理在 ONNX Runtime/OpenCV 原生代码中执行；
+  恶意模型可能导致崩溃或漏洞。只导入可信模型；SHA-256 只用于完整性检查。
+- **原生崩溃会影响 NVDA。** 1.x 在进程内推理；ONNX Runtime/OpenCV 的原生崩溃可能
+  终止 NVDA。这是已知限制。
+- **运行时不联网。** 插件不发送图片、文本、模型路径或使用数据；没有遥测。
+- **插件间调用。** 服务是进程内 API；其他插件以 NVDA 同等权限运行，服务不做沙箱。
+- **捆绑运行时。** `src/globalPlugins/rapidOcr/lib` 由固定版本 wheel 生成；相关漏洞
+  也应报告给上游项目。
 
-## What we will do
+## 处理方式
 
-We will acknowledge a report, assess severity, prepare a fix and release, and
-credit the reporter if desired. Please allow time for a coordinated disclosure.
+我们会确认报告、评估严重性、准备修复与版本，并按需致谢报告者。请给协调披露留出时间。
 
 [![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)

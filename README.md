@@ -1,57 +1,63 @@
-# rapidocr-nvda
+# rapidocr-nvda（RapidOCR 本地 OCR 服务）
 
-[![CI](https://github.com/xiaoshunxing/rapidocr-nvda/actions/workflows/ci.yml/badge.svg)](https://github.com/xiaoshunxing/rapidocr-nvda/actions/workflows/ci.yml)
-[![License: GPL-2.0-or-later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)](LICENSE)
-[![NVDA 2026.3+](https://img.shields.io/badge/NVDA-2026.3%2B-4D6BFE)](https://www.nvaccess.org/)
+[![tests](https://github.com/xiaoshunxing/rapidocr-nvda/actions/workflows/tests.yml/badge.svg)](https://github.com/xiaoshunxing/rapidocr-nvda/actions/workflows/tests.yml)
+[![license: GPL-2.0-or-later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](COPYING.txt)
 
-Local, offline OCR for NVDA, powered by [RapidOCR](https://github.com/RapidAI/RapidOCR)
-and ONNX Runtime. Models are read from a local model library only; the add-on
-performs **no network access at runtime** and has no telemetry.
+把 **RapidOCR**（PaddleOCR 模型的 ONNX 实现）运行在 NVDA 内置 Python 中，向其它
+NVDA 插件提供**本地、离线**的 OCR 服务。模型只从本地模型库读取，运行时不联网。
 
-## Why this add-on
+本插件是**纯服务**：不提供识别入口或结果窗口；识别能力由其它插件通过
+服务 API 调用。设置面板用于管理服务、模型库、模型选择、性能、高级参数与诊断。
 
-- **Private by design.** Screenshots, recognized text, and model usage never
-  leave the machine.
-- **Offline and auditable.** No downloader, no mirror, no HTTP client in the
-  runtime code path.
-- **A service, not just a dialog.** Other add-ons can call a versioned API
-  (`apiVersion = 1`) to recognize images.
-- **Local model library.** 42 official models are described in the catalog;
-  optional SHA-256 verification; bring your own models.
-- **CPU or DirectML.** One runtime, automatic CPU fallback if GPU inference is
-  unavailable.
-- **Accessible UI.** Native wx controls, labelled inputs, named groups, standard
-  dialog buttons, and a static accessibility check in CI.
+本插件与 NV Access、RapidAI、百度/飞桨没有隶属关系；许可为 **GPL-2.0-or-later**。
 
-## Requirements
+## 功能
 
-- Windows 10 or 11, 64-bit.
-- NVDA **2026.3** or later (64-bit CPython 3.13).
-- Microsoft Visual C++ 2015-2022 Redistributable (x64) for ONNX Runtime.
+- 服务 API（`apiVersion = 1`）：同步/异步识别、取消、状态、模型列表、事件。
+- 本地模型库：扫描、导入、删除、可选 SHA-256 校验、旁路哈希、磁盘统计。
+- 42 个官方模型的识别/校验元数据（`catalog.json`），运行时不下载。
+- CPU / DirectML 双后端，DirectML 失败自动回退 CPU。
+- 设置面板、模型管理、高级参数、诊断信息（不含识别文本）。
+- 英文源码 + 简体中文翻译；中英文档与公开测试。
 
-## Install
+## 环境要求
 
-1. Download `rapidOcr-1.0.0.nvda-addon` from the
-   [latest release](https://github.com/xiaoshunxing/rapidocr-nvda/releases).
-2. In NVDA: **Tools → Add-on Store → Install from file…**, select the file.
-3. Restart NVDA.
+- Windows 10/11，64 位。
+- NVDA **2026.3** 或更高（64 位 CPython 3.13）。
+- Microsoft Visual C++ 2015-2022 Redistributable (x64)（ONNX Runtime 需要）。
 
-A minimal PP-OCRv6 tiny detection/recognition model is bundled (~6 MB), so OCR
-works immediately. Replace it with a larger model for better accuracy.
+## 安装
 
-## Use
+1. 从 [Releases](https://github.com/xiaoshunxing/rapidocr-nvda/releases) 下载最新的
+   `.nvda-addon`。
+2. 在 NVDA 中打开该文件安装，重启 NVDA。
+3. 打开 NVDA 菜单 → 选项 → 设置 → **RapidOCR**，按需配置模型和参数。
 
-- Press **NVDA+Shift+R** to recognize the current navigator object.
-- The result window supports arrow-key navigation, Enter to activate the mouse
-  position, and Escape to close.
-- Configure the service, model library, model selection, performance, and
-  advanced parameters in **NVDA Settings → RapidOCR**.
-- Open **Settings → RapidOCR → Model Management…** to import or remove models.
-  Recognition models need their dictionary `.txt` file in the same directory.
-- **Settings → RapidOCR → Diagnostics…** shows runtime, provider, selected
-  device, model status, and fallback reasons. It never includes recognized text.
+## 配置
 
-## Use from another add-on
+设置面板包含：
+
+- **服务与集成**：启用服务、允许其它插件调用、启动时预加载。
+- **模型库**：模型目录、模型状态摘要、模型管理、重新扫描。
+- **模型选择**：检测 / 识别 / 方向分类模型。
+- **性能**：DirectML 与设备序号。
+- **高级参数**：四个页签；`-1` 表示“官方默认 / 由调用方决定”。
+- **诊断信息**：运行时、provider、设备、模型状态与回退原因。
+
+## 内置测试模型
+
+本插件随包内置 tiny 测试模型：PP-OCRv6 检测、识别模型与字典。
+
+更多模型可从以下官方渠道获取：
+
+- RapidOCR 官方 ONNX 模型（ModelScope）：<https://www.modelscope.cn/models/RapidAI/RapidOCR>
+- RapidOCR 模型列表：<https://rapidai.github.io/RapidOCRDocs/main/model_list/>
+- PaddleOCR 官方模型列表：<https://github.com/PaddlePaddle/PaddleOCR/blob/main/docs/version3.x/model_list.md>
+
+模型归属、转换声明与许可见 [NOTICE.md](NOTICE.md) 与
+[src/licenses/bundled-models.md](src/licenses/bundled-models.md)。
+
+## 其它插件调用
 
 ```python
 import builtins
@@ -59,98 +65,74 @@ import builtins
 factory = getattr(builtins, "_rapidOcrService", None)
 service = factory() if factory else None
 if service is None or service.apiVersion < 1:
-    # rapidOcr is not installed or not enabled.
+    # rapidOcr 未安装或未启用
     ...
 
-# recognize() loads the engine on first use.
-# Handle RapidOcrError(NO_MODEL) if no detection/recognition model is selected.
+# recognize() 首次调用会自动加载引擎；无可用模型时抛 NO_MODEL。
 result = service.recognize(image_bytes, timeout=30.0)
 for line in result.lines:
     print(line.text, line.score, line.box)
 ```
 
-`recognize()` must not be called on NVDA's main thread. Use
-`recognizeAsync(image, callback)` or call the synchronous method from your own
-worker thread. See [docs/en/api.md](docs/en/api.md) for the full contract.
+`recognize()` 不能在 NVDA 主线程调用；请使用 `recognizeAsync(image, callback)` 或自建
+工作线程。完整契约见 [docs/开发文档-中文.md](docs/开发文档-中文.md)（英文
+[docs/DevGuide-EN.md](docs/DevGuide-EN.md)）。
 
-## Models
+## 隐私
 
-- Default library: `%configPath%\rapidOcr\models` (usually `%APPDATA%\nvda`).
-- Change it under **Settings → RapidOCR → Model library**; any local directory
-  works, including a shared network drive used for offline deployment.
-- The catalog contains 42 official models with task, language, size, and
-  SHA-256 metadata. It is identification/verification data only; the add-on
-  never downloads models.
-- The bundled tiny model does **not** support Japanese and has lower accuracy
-  than small/medium models. Import `PP-OCRv6_small` (detection + recognition,
-  about 31 MB) or larger models for production use.
-- Verification is optional. With `requireVerified` enabled, only verified
-  models are selectable; custom models can provide a sidecar
-  `<model>.onnx.sha256` file.
+- 运行时不联网、无遥测。
+- 识别文本不写入 NVDA 日志。
+- 模型与模型索引位于 NVDA 配置目录（`%configPath%\rapidOcr`）。
+- 可选 SHA-256 校验仅用于完整性检查，不代表模型来源或许可。
 
-## Privacy
+## 构建与测试
 
-- No network access at runtime, no telemetry, no analytics.
-- Recognized text is not written to the NVDA log.
-- Models and the model index live under NVDA's configuration directory.
-- The optional SHA-256 check is an integrity check, not a statement about a
-  model's origin or license.
-
-## Build and test
-
-Prerequisites: Python 3.13 (x64), Git, Windows PowerShell 5.1+.
+前置：Python 3.13（x64）、Git、Windows PowerShell 5.1+。
 
 ```powershell
-# 1) Create a virtual environment and install dev dependencies
 python -m venv dev\venv
 dev\venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+powershell -ExecutionPolicy Bypass -File scripts\fetch_libs.ps1 -Python dev\venv\Scripts\python.exe
 
-# 2) Fetch the pinned runtime wheels into addon\globalPlugins\rapidOcr\lib
-powershell -ExecutionPolicy Bypass -File tools\fetch_libs.ps1 -Python dev\venv\Scripts\python.exe
-
-# 3) Unit tests, static checks, package tests
-powershell -ExecutionPolicy Bypass -File tools\run_tests.ps1 -Unit
-powershell -ExecutionPolicy Bypass -File tools\run_tests.ps1 -A11y
-powershell -ExecutionPolicy Bypass -File tools\run_tests.ps1 -I18n
-powershell -ExecutionPolicy Bypass -File tools\run_tests.ps1 -Sanitize
-powershell -ExecutionPolicy Bypass -File tools\run_tests.ps1 -Badges
-powershell -ExecutionPolicy Bypass -File tools\run_tests.ps1 -Package
-
-# 4) Build the standard add-on package
-python tools\build_addon.py
+python -m pytest tests\unit -q
+python scripts\check_a11y.py
+python scripts\check_i18n.py
+python scripts\check_sanitize.py
+python scripts\check_badges.py
+python scripts\build_addon.py
+python -m pytest tests\test_package.py -q
 ```
 
-For the full model matrix (about 930 MB of models), run
-`python tools\fetch_models.py` and then `tools\run_tests.ps1 -Engine`.
-Real-NVDA self-test: close NVDA first, then run
-`powershell -ExecutionPolicy Bypass -File tools\run_nvda_selftest.ps1`.
+完整模型矩阵（约 930 MB）见 [docs/开发文档-中文.md](docs/开发文档-中文.md)。
 
-## Documentation
+## 目录
 
-- [Usage](docs/en/usage.md)
-- [Model library](docs/en/model-library.md)
-- [Service API](docs/en/api.md)
-- [Architecture](docs/en/architecture.md)
-- [Accessibility](docs/en/accessibility.md)
-- [Design intent](docs/en/design-intent.md)
-- [Troubleshooting](docs/en/troubleshooting.md)
-- [Testing](docs/en/testing.md)
-- [Release process](docs/en/release.md)
-- [Privacy](docs/en/privacy.md)
-- [中文文档](docs/zh-CN/usage.md)
+```text
+src/                 插件源（manifest、globalPlugins/rapidOcr、doc、locale、models、licenses）
+scripts/             构建、测试、文档、检查脚本
+tests/               单元、引擎矩阵、包级测试
+docs/                开发文档、发布流程、发布说明
+```
 
-## License
+## 许可与致谢
 
-This add-on is licensed under **GPL-2.0-or-later**. See [LICENSE](LICENSE).
+- 许可：**GPL-2.0-or-later**，完整协议见 [COPYING.txt](COPYING.txt)。
+- 上游：RapidOCR（Apache-2.0）、PaddleOCR（Apache-2.0）；模型权重版权归百度及
+  PaddleOCR 权利人，RapidOCR 仅做 ONNX 转换。
+- 修改版作者：**xiaoshunxing**（GitHub：[@xiaoshunxing](https://github.com/xiaoshunxing)）。
+- 第三方运行时组件与测试模型声明见 [NOTICE.md](NOTICE.md)。
 
-The distributed package bundles third-party components under Apache-2.0,
-MIT/BSD, and LGPL-3.0-or-later; the package as a whole is therefore conveyed
-under GPL-3.0-or-later terms to the extent required for compatibility. See
-[addon/licenses/NOTICE.md](addon/licenses/NOTICE.md) and
-[addon/licenses/bundled-models.md](addon/licenses/bundled-models.md).
+## 免责声明
 
-RapidOCR is a separate project by its authors. This add-on is maintained by its
-contributors and is not affiliated with, endorsed by, or sponsored by RapidAI,
-Baidu, PaddlePaddle, PaddleOCR, Microsoft, or NV Access.
+本插件与 NV Access、RapidAI、百度/飞桨没有隶属关系；按 GPL 协议“不提供担保”分发。
+
+## English summary
+
+rapidocr-nvda runs RapidOCR (PaddleOCR models converted to ONNX) inside NVDA's
+bundled Python and exposes a local, offline OCR service to other add-ons. It
+does not install a recognition command, result window, or test panel. Models
+are read from a local model library; there is no network access at runtime.
+The service API is versioned (`apiVersion = 1`). The add-on is licensed under
+GPL-2.0-or-later; see [COPYING.txt](COPYING.txt) and [NOTICE.md](NOTICE.md).
 
 [![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)

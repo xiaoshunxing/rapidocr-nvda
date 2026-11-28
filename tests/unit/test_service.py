@@ -6,6 +6,7 @@ import threading
 from pathlib import Path
 
 import pytest
+
 from globalPlugins.rapidOcr import service
 from globalPlugins.rapidOcr.engine import EngineError
 

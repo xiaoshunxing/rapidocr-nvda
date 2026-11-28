@@ -1,0 +1,107 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          architecture: x64
+      - name: Install dev dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Ruff
+        run: |
+          ruff check src scripts tests
+          ruff format --check src scripts tests
+      - name: Accessibility
+        run: python scripts/check_a11y.py
+      - name: i18n
+        run: python scripts/check_i18n.py
+      - name: Sanitization
+        run: python scripts/check_sanitize.py
+      - name: dsh badge
+        run: python scripts/check_badges.py
+
+  unit:
+    runs-on: windows-latest
+    env:
+      PYTHONPATH: ${{ github.workspace }}\src
+      RAPIDOCR_CONFIG_DIR: ${{ github.workspace }}\dev\test-config
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          architecture: x64
+      - name: Install dev dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Unit tests
+        run: python -m pytest tests/unit -q
+
+  package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          architecture: x64
+      - name: Install dev dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Cache runtime wheels
+        uses: actions/cache@v4
+        with:
+          path: dev/wheels
+          key: wheels-${{ hashFiles('requirements-runtime.txt') }}
+      - name: Fetch runtime
+        shell: pwsh
+        run: ./scripts/fetch_libs.ps1 -Python python
+      - name: Build
+        run: python scripts/build_addon.py
+      - name: Package tests
+        env:
+          PYTHONPATH: ${{ github.workspace }}\src
+        run: python -m pytest tests/test_package.py -q
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: nvda-addon
+          path: dist/*.nvda-addon
+
+  engine:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          architecture: x64
+      - name: Install dev dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Cache models
+        uses: actions/cache@v4
+        with:
+          path: dev/models
+          key: models-42-v1
+      - name: Fetch runtime
+        shell: pwsh
+        run: ./scripts/fetch_libs.ps1 -Python python
+      - name: Fetch models and fixtures
+        run: |
+          python scripts/fetch_models.py --jobs 4
+          python scripts/make_fixtures.py
+      - name: Engine matrix
+        env:
+          PYTHONPATH: ${{ github.workspace }}\src
+        run: python -m pytest tests/engine -q -s

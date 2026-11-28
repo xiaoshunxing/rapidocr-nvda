@@ -17,7 +17,7 @@ from pathlib import Path
 import pytest
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-ADDON_DIR = PROJECT_ROOT / "addon"
+ADDON_DIR = PROJECT_ROOT / "src"
 PKG_DIR = ADDON_DIR / "globalPlugins" / "rapidOcr"
 LIB_DIR = PKG_DIR / "lib"
 

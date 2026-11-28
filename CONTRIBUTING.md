@@ -1,74 +1,47 @@
-# Contributing
+# 贡献指南
 
-Thanks for helping improve rapidocr-nvda.
+## 开始之前
 
-## Before you start
+- 阅读 [AGENTS.md](AGENTS.md) 与 [开发文档](docs/开发文档-中文.md)。
+- 安全问题请按 [SECURITY.md](SECURITY.md) 私密报告，不要开公开 issue。
+- 本插件只支持 Windows 64 位、NVDA 2026.3+、Python 3.13。
 
-- Read the [Code of Conduct](CODE_OF_CONDUCT.md).
-- For security issues, follow [SECURITY.md](SECURITY.md) instead of opening a
-  public issue.
-- The add-on is Windows-only and runs inside NVDA's 64-bit Python 3.13.
-
-## Development setup
-
-Prerequisites: Python 3.13 (x64), Git, Windows PowerShell 5.1+.
+## 开发环境
 
 ```powershell
 python -m venv dev\venv
 dev\venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-powershell -ExecutionPolicy Bypass -File tools\fetch_libs.ps1 -Python dev\venv\Scripts\python.exe
+powershell -ExecutionPolicy Bypass -File scripts\fetch_libs.ps1 -Python dev\venv\Scripts\python.exe
 ```
 
-The vendored runtime in `addon\globalPlugins\rapidOcr\lib` is generated and is
-not committed.
+`src\globalPlugins\rapidOcr\lib` 是构建产物，不提交。
 
-## Checks
+## 检查与测试
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File tools\run_tests.ps1 -Unit
-powershell -ExecutionPolicy Bypass -File tools\run_tests.ps1 -A11y
-powershell -ExecutionPolicy Bypass -File tools\run_tests.ps1 -I18n
-powershell -ExecutionPolicy Bypass -File tools\run_tests.ps1 -Sanitize
-powershell -ExecutionPolicy Bypass -File tools\run_tests.ps1 -Badges
-powershell -ExecutionPolicy Bypass -File tools\run_tests.ps1 -Package
+python -m pytest tests\unit -q
+python scripts\check_a11y.py
+python scripts\check_i18n.py
+python scripts\check_sanitize.py
+python scripts\check_badges.py
+python scripts\build_addon.py
+python -m pytest tests\test_package.py -q
 ```
 
-`-All` runs all local checks. The engine matrix needs about 930 MB of models and
-is documented in [docs/en/testing.md](docs/en/testing.md).
+完整模型矩阵见 [开发文档](docs/开发文档-中文.md)。
 
-## Rules
+## 约定
 
-- **No runtime network access.** Do not add HTTP clients, downloaders, update
-  checks, or telemetry to the add-on.
-- **Do not log recognized text.** Diagnostics may include paths, model names,
-  timings, and error codes, but not OCR output.
-- **Accessibility first.** Use native wx controls, preceding `StaticText` labels,
-  `wx.StaticBoxSizer` groups, standard dialog buttons, and Esc/Enter behavior.
-  Run `tools/check_a11y.py`.
-- **Translations.** English is the source language. Wrap user-visible strings in
-  `_()`, call `addonHandler.initTranslation()` in every module that uses it, and
-  update `addon/locale/zh_CN/LC_MESSAGES/nvda.po`. See
-  [docs/en/translation.md](docs/en/translation.md).
-- **Public pages.** Every public Markdown page ends with the official dsh badge.
-  Run `tools/check_badges.py`.
-- **Keep the diff focused.** One logical change per pull request; update tests
-  and documentation with behavior changes.
-
-## Pull requests
-
-- Describe the user-visible change and the test evidence.
-- For accessibility changes, include the exact NVDA announcement or a manual
-  checklist result.
-- By contributing, you agree that your contribution is licensed under
-  GPL-2.0-or-later and that you have the right to submit it (Developer
-  Certificate of Origin 1.1: sign off commits with `git commit -s`).
-
-## Project layout
-
-- `addon/` - package root (manifest, docs source, licenses, models, code).
-- `addon/globalPlugins/rapidOcr/` - core add-on package.
-- `tests/` - unit, engine matrix, and consumer add-on tests.
-- `tools/` - build, test, i18n, docs, and release scripts.
-- `docs/en/`, `docs/zh-CN/` - documentation sources.
+- **纯服务**：不要加入识别入口、结果窗口或测试用途的界面/脚本。
+- **无运行时联网**：不要加入下载器、更新检查或遥测。
+- **不记录识别文本**：日志与诊断只包含路径、模型名、耗时与错误码。
+- **无障碍**：使用原生 wx 控件、前置 `StaticText` 标签、命名分组、标准按钮区与
+  Esc/Enter 行为；运行 `check_a11y.py`。
+- **翻译**：英文为源语言；界面字符串用 `_()`，每个使用 `_()` 的模块调用
+  `addonHandler.initTranslation()`；更新 `src/locale/zh_CN/LC_MESSAGES/nvda.po`。
+- **公开文案**：文末 dsh 徽章；manifest/locale manifest 用纯文本等价行。详见
+  [AGENTS.md](AGENTS.md)。
+- **测试模型**：不要删除 `src/models/bundled` 的 3 个测试模型；它们用于包级与引擎测试。
+- **提交**：一个 PR 一个主题；`git commit -s`（DCO）。
 
 [![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)

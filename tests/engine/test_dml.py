@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-ADDON = PROJECT_ROOT / "addon"
+ADDON = PROJECT_ROOT / "src"
 PKG = ADDON / "globalPlugins" / "rapidOcr"
 LIB = PKG / "lib"
 MODELS = PROJECT_ROOT / "dev" / "models"

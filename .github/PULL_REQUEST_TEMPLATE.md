@@ -17,7 +17,7 @@
 
 ## Checklist
 
-- [ ] Unit tests pass (`tools\run_tests.ps1 -Unit`).
+- [ ] Unit tests pass (`scripts\run_tests.ps1 -Unit`).
 - [ ] Static checks pass (`-A11y`, `-I18n`, `-Sanitize`, `-Badges`).
 - [ ] Package tests pass (`-Package`) if packaging changed.
 - [ ] No runtime network access added.

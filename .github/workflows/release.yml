@@ -26,18 +26,23 @@ jobs:
           key: wheels-${{ hashFiles('requirements-runtime.txt') }}
       - name: Fetch runtime
         shell: pwsh
-        run: ./tools/fetch_libs.ps1 -Python python
-      - name: Build standard package
-        run: python tools/build_addon.py --profile standard
+        run: ./scripts/fetch_libs.ps1 -Python python
+      - name: Build package
+        run: python scripts/build_addon.py
       - name: Package tests
         env:
-          PYTHONPATH: ${{ github.workspace }}\addon
+          PYTHONPATH: ${{ github.workspace }}\src
         run: python -m pytest tests/test_package.py -q
+      - name: Create source archive
+        shell: pwsh
+        run: |
+          $version = $env:GITHUB_REF_NAME.TrimStart("v")
+          git archive --format=zip --prefix=rapidocr-nvda-$version/ -o dist/rapidOcr-$version-source.zip HEAD
       - name: Write SHA256SUMS
         shell: pwsh
         run: |
-          Get-ChildItem dist/*.nvda-addon | ForEach-Object {
-            "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)"
+          Get-ChildItem dist/*.nvda-addon, dist/*-source.zip | ForEach-Object {
+            "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)  $($_.Length) bytes"
           } | Set-Content -Encoding ascii SHA256SUMS.txt
           Get-Content SHA256SUMS.txt
       - name: Prepare release notes
@@ -52,4 +57,5 @@ jobs:
           body_path: release-notes.md
           files: |
             dist/*.nvda-addon
+            dist/*-source.zip
             SHA256SUMS.txt

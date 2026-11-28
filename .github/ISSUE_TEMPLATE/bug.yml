@@ -37,9 +37,8 @@ body:
       options:
         - Installation / update
         - Settings panel
-        - Model management
-        - Recognition / result window
-        - Service API
+        - Model library / model selection
+        - Service API / other add-ons
         - DirectML / CPU
         - Accessibility / speech
         - Documentation
