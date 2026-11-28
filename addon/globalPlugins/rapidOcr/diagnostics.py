@@ -86,7 +86,7 @@ def build_report(plugin) -> str:
         lines.append("(All are default settings set by the official system.)")
 
     lines.append("")
-    lines.append("Testing interface (only available for test builds):")
+    lines.append("Recognition UI (standard build):")
     try:
         from .testui import get_state
 

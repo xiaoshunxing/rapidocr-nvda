@@ -329,10 +329,9 @@ msgid "Not verified (no hash value available for comparison)."
 msgstr "未校验（没有可对照的哈希）"
 
 msgid ""
-"Note: This panel is for testing purposes only; the official build version "
-"(service profile) does not include this identification feature.If the log "
-"level of NVDA is set to OFF, use the self-check button mentioned above to "
-"view the results."
+"Note: this panel configures the recognition UI; the service-only profile "
+"does not include it.If the log level of NVDA is set to OFF, use the self-"
+"check button mentioned above to view the results."
 msgstr ""
 "提示：本面板属于测试构建；正式构建（service profile）不包含识别入口。若 NVDA 日志级别为 OFF，请用上面的自检按钮查看结果。"
 

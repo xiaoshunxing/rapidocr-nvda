@@ -1,8 +1,7 @@
-"""Test-only recognition entry point for rapidOcr (shipped only in the test build).
+"""Recognition entry point for rapidOcr (shipped in the standard build).
 
 Provides ``NVDA+Shift+R`` to recognize the current navigator object and an
-optional experimental hijack of NVDA+R.  The long-term deliverable is the
-service-only build; this module can be deleted (see docs/removing-testui.md).
+optional opt-in hijack of NVDA+R. The service-only profile omits this module.
 """
 
 from __future__ import annotations

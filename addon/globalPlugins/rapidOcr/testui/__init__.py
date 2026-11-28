@@ -1,8 +1,7 @@
 """Test-only recognition UI for rapidOcr.
 
-This package is shipped only in the ``test`` build profile and can be deleted
-without touching the service/engine/model-library core (see
-``docs/removing-testui.md``).
+This package is shipped in the ``standard`` build profile. The service-only
+profile omits it without touching the service/engine/model-library core.
 
 It also keeps a small in-memory diagnostic state (last action / last error /
 last result / registered gestures) which the settings dialog can show without
@@ -224,7 +223,7 @@ _hijack_original = None
 
 
 def install_hijack() -> bool:
-    """Monkey-patch NVDA+R to use RapidOCR (opt-in, test build only)."""
+    """Monkey-patch NVDA+R to use RapidOCR (opt-in, standard build only)."""
     global _hijack_original
     if _hijack_original is not None:
         return True

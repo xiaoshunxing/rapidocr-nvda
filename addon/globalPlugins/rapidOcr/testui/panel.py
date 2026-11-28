@@ -115,7 +115,7 @@ class TestUiPanel(SettingsPanel):
             wx.StaticText(
                 self,
                 label=_(
-                    "Note: This panel is for testing purposes only; the official build version (service profile) does not include this identification feature."
+                    "Note: this panel configures the recognition UI; the service-only profile does not include it."
                     "If the log level of NVDA is set to OFF, use the self-check button mentioned above to view the results."
                 ),
             )
