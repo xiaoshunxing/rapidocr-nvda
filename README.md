@@ -62,10 +62,11 @@ if service is None or service.apiVersion < 1:
     # rapidOcr is not installed or not enabled.
     ...
 
-if service.isReady():
-    result = service.recognize(image_bytes, timeout=30.0)
-    for line in result.lines:
-        print(line.text, line.score, line.box)
+# recognize() loads the engine on first use.
+# Handle RapidOcrError(NO_MODEL) if no detection/recognition model is selected.
+result = service.recognize(image_bytes, timeout=30.0)
+for line in result.lines:
+    print(line.text, line.score, line.box)
 ```
 
 `recognize()` must not be called on NVDA's main thread. Use

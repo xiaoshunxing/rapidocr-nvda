@@ -71,10 +71,10 @@ if service is None or service.apiVersion < 1:
 ### 3.2 同步调用（必须在后台线程）
 
 ```python
-if service.isReady():
-    result = service.recognize(image_bytes, timeout=30.0)
-    for line in result.lines:
-        print(line.text, line.score, line.box)
+# 首次调用会自动加载引擎
+result = service.recognize(image_bytes, timeout=30.0)
+for line in result.lines:
+    print(line.text, line.score, line.box)
 ```
 
 `recognize()` 在 NVDA 主线程调用会立即抛 `RapidOcrError(INTERNAL)`（防止卡界面），请在自建线程里调用。

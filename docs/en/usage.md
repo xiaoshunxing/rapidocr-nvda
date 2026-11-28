@@ -79,10 +79,10 @@ Equivalently: `import rapid_ocr_service; rapid_ocr_service.getService()`.
 ### 3.2 Synchronous calls (must be performed in a background thread)
 
 ```python
-if service.isReady():
-    result = service.recognize(image_bytes, timeout=30.0)
-    for line in result.lines:
-        print(line.text, line.score, line.box)
+# recognize() loads the engine on first use.
+result = service.recognize(image_bytes, timeout=30.0)
+for line in result.lines:
+    print(line.text, line.score, line.box)
 ```
 
 `recognize()` Calling it in the main thread of NVDA will immediately trigger an `RapidOcrError(INTERNAL)` error (to prevent the interface from freezing). Please call it within a custom thread.
