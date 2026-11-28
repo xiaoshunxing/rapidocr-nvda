@@ -268,10 +268,32 @@ def revert_hijack() -> None:
 
 
 # ------------------------------------------------------------------- self test
-def maybe_start_selftest() -> None:
+def _selftest_image() -> str:
+    """Return the self-test image path.
+
+    NVDA's launcher may start the real process with a fresh environment, so the
+    environment-variable route is not always inherited. A marker file in the
+    isolated configuration directory is the reliable fallback.
+    """
     import os
 
-    if os.environ.get("RAPIDOCR_NVDA_SELFTEST") != "1":
+    if os.environ.get("RAPIDOCR_NVDA_SELFTEST") == "1":
+        return os.environ.get("RAPIDOCR_NVDA_SELFTEST_IMAGE", "")
+    core = _get_core()
+    if core is None:
+        return ""
+    try:
+        marker = core.bootstrap.config_dir() / "rapidocr-selftest.txt"
+        if marker.is_file():
+            return marker.read_text(encoding="utf-8-sig").strip()
+    except Exception:
+        pass
+    return ""
+
+
+def maybe_start_selftest() -> None:
+    image = _selftest_image()
+    if not image:
         return
     global _selftest_thread
     _selftest_thread = threading.Timer(3.0, _run_selftest)
@@ -282,7 +304,7 @@ def maybe_start_selftest() -> None:
 def _run_selftest() -> None:
     import os
 
-    image = os.environ.get("RAPIDOCR_NVDA_SELFTEST_IMAGE", "")
+    image = _selftest_image()
     core = _get_core()
     log.info("RAPIDOCR-SELFTEST start image=%s core=%s", image, bool(core))
     if core is None or not os.path.isfile(image):

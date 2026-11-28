@@ -56,7 +56,8 @@ New-Item -ItemType Directory -Force -Path $addonsDir | Out-Null
 $installDir = Join-Path $addonsDir 'rapidOcr'
 if (Test-Path -LiteralPath $installDir) { Remove-Item -LiteralPath $installDir -Recurse -Force }
 Write-Host "extracting $(Split-Path -Leaf $AddonPath) -> $installDir"
-Expand-Archive -LiteralPath $AddonPath -DestinationPath $installDir -Force
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+[System.IO.Compression.ZipFile]::ExtractToDirectory($AddonPath, $installDir)
 
 # Optional consumer add-on (cross add-on service API test).
 $consumerManifest = Join-Path $root 'tests\consumer_addon\manifest.ini'
@@ -77,12 +78,19 @@ if (-not (Test-Path -LiteralPath $fixture)) {
     $fixture = Join-Path $root 'dev\fixtures\mixed.png'
 }
 
-$logPath = Join-Path $ConfigDir 'nvda.log'
+$logPath = Join-Path $env:TEMP 'nvda.log'
+$configLog = Join-Path $ConfigDir 'nvda.log'
 Remove-Item -LiteralPath $logPath -Force -ErrorAction SilentlyContinue
+Remove-Item -LiteralPath $configLog -Force -ErrorAction SilentlyContinue
 
 $env:RAPIDOCR_NVDA_SELFTEST = '1'
 $env:RAPIDOCR_NVDA_SELFTEST_IMAGE = $fixture
 $env:RAPIDOCR_CONFIG_DIR = $ConfigDir
+[System.IO.File]::WriteAllText(
+    (Join-Path $ConfigDir 'rapidocr-selftest.txt'),
+    $fixture,
+    (New-Object System.Text.UTF8Encoding($false))
+)
 
 Write-Host "starting NVDA with isolated config: $ConfigDir"
 $process = Start-Process -FilePath $NvdaExe -ArgumentList @('-c', $ConfigDir, '--debug-logging') -PassThru
@@ -106,7 +114,8 @@ if (-not $process.HasExited) {
 }
 
 if (-not (Test-Path -LiteralPath $logPath)) {
-    Write-Error "NVDA log not found at $logPath"
+    if (Test-Path -LiteralPath $configLog) { $logPath = $configLog }
+    else { Write-Error "NVDA log not found at $logPath" }
 }
 
 Write-Host "`n=== self-test markers ==="
