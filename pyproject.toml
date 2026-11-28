@@ -1,0 +1,30 @@
+# Tooling configuration only. The add-on is packaged as a .nvda-addon zip;
+# it is not installed as a Python package.
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+extend-exclude = [
+    "addon/globalPlugins/rapidOcr/lib",
+    "dev",
+    "dist",
+    "build",
+    ".venv",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+ignore = ["E501", "SIM105", "SIM102"]
+
+[tool.ruff.lint.per-file-ignores]
+# NVDA injects the gettext `_` function via addonHandler.initTranslation().
+"addon/globalPlugins/**/*.py" = ["F821"]
+# The package initializer must call bootstrap.prepare() before importing the
+# modules that need the vendored runtime on sys.path.
+"addon/globalPlugins/rapidOcr/__init__.py" = ["E402"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

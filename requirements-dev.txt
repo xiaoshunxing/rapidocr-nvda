@@ -1,0 +1,7 @@
+# Development and CI dependencies (not shipped in the add-on).
+pytest==9.2.0
+configobj==5.0.9
+requests==2.34.2
+ruff==0.17.6
+polib==1.2.0
+markdown==3.11.4

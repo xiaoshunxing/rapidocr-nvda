@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.onnx binary
+*.pyd binary
+*.dll binary
+*.whl binary

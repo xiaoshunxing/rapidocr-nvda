@@ -1,0 +1,87 @@
+name: Bug report
+description: Something is broken or behaves unexpectedly.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not include recognized text, screenshots with private content,
+        or model files in a public issue. Use the private security channel for
+        vulnerabilities (see SECURITY.md).
+  - type: input
+    id: addon-version
+    attributes:
+      label: rapidOcr version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: nvda-version
+    attributes:
+      label: NVDA version
+      placeholder: "2026.3.1"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and architecture
+      placeholder: "Windows 11 24H2, x64"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Installation / update
+        - Settings panel
+        - Model management
+        - Recognition / result window
+        - Service API
+        - DirectML / CPU
+        - Accessibility / speech
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Press ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log lines
+      description: Remove private content. Diagnostics output is usually enough.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues.
+          required: true
+        - label: I removed private content from logs and screenshots.
+          required: true
+        - label: This is not a security vulnerability (those go through SECURITY.md).
+          required: true
